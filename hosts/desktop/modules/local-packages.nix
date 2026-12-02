@@ -43,6 +43,9 @@ in
     lsfg-vk
     lsfg-vk-ui
     prismlauncher
+    qbittorrent
     runGame
+    telegram-desktop
+    wine64
   ];
 }

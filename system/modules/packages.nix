@@ -2,8 +2,6 @@
 
 {
   environment.systemPackages = with pkgs; [
-    # Niri deps
-    alacritty
     gnome-keyring
 
     # LSPs

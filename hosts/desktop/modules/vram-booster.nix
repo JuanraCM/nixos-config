@@ -50,7 +50,6 @@ in
       "dmemcg-booster.service"
       "graphical-session.target"
     ];
-    # niri is also installed; only run inside Hyprland sessions
     unitConfig.ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
     serviceConfig.ExecStart = "${hyprland-focused-booster}/bin/hyprland-focused-booster";
   };

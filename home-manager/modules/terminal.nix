@@ -8,7 +8,6 @@
     settings = {
       default = [
         "com.mitchellh.ghostty.desktop"
-        "-Alacritty.desktop"
       ];
     };
   };

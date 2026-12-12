@@ -2,7 +2,7 @@
 
 let
   # Steam launch option: run-game [--lsfg-profile NAME] -- %command%
-  # Inside a Sunshine session (streaming) only gamemoderun is applied.
+  # Inside a Sunshine/Moonshine session (streaming) lsfg is skipped.
   runGame = pkgs.writeShellApplication {
     name = "run-game";
     text = ''
@@ -30,7 +30,9 @@ let
         exit 2
       fi
 
-      if [ -z "''${SUNSHINE_CLIENT_WIDTH:-}" ] && [ -n "$lsfg_profile" ]; then
+      streaming="''${SUNSHINE_CLIENT_WIDTH:-}''${MOONSHINE_CLIENT_WIDTH:-}"
+
+      if [ -z "$streaming" ] && [ -n "$lsfg_profile" ]; then
         export LSFGVK_PROFILE="$lsfg_profile"
       fi
 

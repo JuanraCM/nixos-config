@@ -48,6 +48,20 @@ in
 
   environment.systemPackages = [ moonshineGamescope ];
 
+  # Moonshine's 60-moonshine.rules opens every uhid hidraw node to the user, which includes
+  # BlueZ controllers. Steam then reads xpadneo pads through hidraw (spoofed as a wired 360 pad)
+  # and gets no input. Restore the default root-only access so Steam falls back to evdev.
+  # Moonshine's own uhid pads ("Moonshine XOne controller", ...) keep their access.
+  # Must sort after 60-moonshine.rules and before 73-seat-late.rules.
+  services.udev.packages = [
+    (pkgs.writeTextDir "lib/udev/rules.d/72-xpadneo-hidraw.rules" ''
+      SUBSYSTEM!="hidraw", GOTO="xpadneo_hidraw_end"
+      ATTRS{uevent}=="*HID_NAME=Moonshine *", GOTO="xpadneo_hidraw_end"
+      KERNELS=="0005:045E:*", TAG-="uaccess", GROUP="root", MODE="0600"
+      LABEL="xpadneo_hidraw_end"
+    '')
+  ];
+
   networking = {
     interfaces = {
       enp5s0 = {

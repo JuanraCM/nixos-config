@@ -48,6 +48,10 @@ in
 
   environment.systemPackages = [ moonshineGamescope ];
 
+  # Moonshine's startup health check needs /dev/dri render nodes. Load amdgpu in the
+  # initrd so they exist before the service starts at boot.
+  hardware.amdgpu.initrd.enable = true;
+
   # Moonshine's 60-moonshine.rules opens every uhid hidraw node to the user, which includes
   # BlueZ controllers. Steam then reads xpadneo pads through hidraw (spoofed as a wired 360 pad)
   # and gets no input. Restore the default root-only access so Steam falls back to evdev.

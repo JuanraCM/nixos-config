@@ -4,7 +4,7 @@
     ./local-packages.nix
     ./pulsedeck.nix
     ./rgb.nix
-    ./sunshine.nix # ./moonshine.nix
+    ./moonshine.nix # ./sunshine.nix
     ./vram-booster.nix
   ];
 }

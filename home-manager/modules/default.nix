@@ -1,5 +1,6 @@
 {
   imports = [
+    ./agents.nix
     ./browser.nix
     ./git.nix
     ./mangohud.nix

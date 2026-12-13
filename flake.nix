@@ -27,6 +27,11 @@
     nix-amd-ai.url = "github:noamsto/nix-amd-ai";
 
     pulsedeck.url = "github:JuanraCM/pulsedeck";
+
+    mako-nix = {
+      url = "github:Daaboulex/mako-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

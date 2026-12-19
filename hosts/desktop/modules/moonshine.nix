@@ -31,6 +31,13 @@ in
             "steam://open/bigpicture"
           ];
         }
+        {
+          title = "Shutdown";
+          command = [
+            "/run/current-system/sw/bin/systemctl"
+            "poweroff"
+          ];
+        }
       ];
       application_scanner = [
         {
@@ -47,6 +54,17 @@ in
   };
 
   environment.systemPackages = [ moonshineGamescope ];
+
+  # Moonshine apps run outside an active session, so polkit would ask for a password.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if ((action.id == "org.freedesktop.login1.power-off" ||
+           action.id == "org.freedesktop.login1.power-off-multiple-sessions") &&
+          subject.user == "${username}") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
 
   # Moonshine's startup health check needs /dev/dri render nodes. Load amdgpu in the
   # initrd so they exist before the service starts at boot.

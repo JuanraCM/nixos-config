@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, pkgsStable, ... }:
 
 {
+  documentation.doc.enable = false;
+
   environment.systemPackages = with pkgs; [
     gnome-keyring
 
@@ -14,7 +16,7 @@
     bluetui
     btop
     claude-code
-    devenv
+    pkgsStable.devenv
     fzf
     gcc
     gh

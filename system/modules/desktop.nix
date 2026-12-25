@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
+  imports = [ inputs.umbriel.nixosModules.default ];
+
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
@@ -27,6 +29,8 @@
     enable = true;
     withUWSM = true;
   };
+
+  programs.umbriel.enable = true;
 
   services.gvfs.enable = true;
 

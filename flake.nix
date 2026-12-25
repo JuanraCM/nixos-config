@@ -24,6 +24,8 @@
       url = "github:noctalia-dev/noctalia/cachix";
     };
 
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     nix-amd-ai.url = "github:noamsto/nix-amd-ai";
 
     pulsedeck.url = "github:JuanraCM/pulsedeck";

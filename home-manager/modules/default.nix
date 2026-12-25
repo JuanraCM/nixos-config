@@ -10,5 +10,6 @@
     ./terminal.nix
     ./webapps
     ./hyprland
+    ./umbriel.nix
   ];
 }

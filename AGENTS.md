@@ -39,6 +39,8 @@ Every module directory has a `default.nix` that imports its siblings. **When you
 
 - Always test a config change with `nh os test` instead of creating a new generation. It activates the change without adding a boot entry, and a reboot undoes it. Run `nh os switch` only when the user asks for it.
 - Add a comment only when it is truly necessary, and keep it as short as possible.
+- Before updating the Noctalia config, run `noctalia config export` and compare it with `home-manager/modules/noctalia/`. It includes changes made in the settings UI, which override the Nix values.
+- Generate new wallpapers with [`nix-wallpaper`](https://github.com/lunik1/nix-wallpaper), using colors from the active Stylix scheme. Save them as `home-manager/modules/noctalia/background-<scheme>.png`.
 
 ## Controlling the running session
 

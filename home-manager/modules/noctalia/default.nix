@@ -1,4 +1,8 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -7,23 +11,35 @@
 
   programs.noctalia = {
     enable = true;
+
     settings = {
       shell = {
         font_family = "Noto Sans";
         settings_show_advanced = true;
         launcher.categories = false;
         panel.shadow = false;
-        launch_apps_custom_command = "uwsm-app -- $CMD";
+        button_borders = false;
+        card_borders = false;
+        input_borders = false;
+        popup_borders = false;
       };
 
+      osd = {
+        border = false;
+        orientation = "vertical";
+        position_vertical = "top_right";
+        scale = 0.75;
+      };
+
+      audio.enable_power_sounds = false;
+
       theme = {
-        builtin = "Tokyo-Night";
         mode = "dark";
       };
 
       location.auto_locate = true;
 
-      wallpaper.default.path = "${config.home.homeDirectory}/Pictures/Wallpapers/background.png";
+      wallpaper.default.path = "${config.home.homeDirectory}/Pictures/Wallpapers/background-rose-pine.png";
 
       bar.default = {
         start = [ "workspaces" ];
@@ -41,9 +57,9 @@
           "sysmon"
           "battery"
         ];
-        margin_edge = 0;
-        margin_ends = 0;
-        radius = 0;
+        margin_edge = 5;
+        margin_ends = 5;
+        radius = 25;
         shadow = false;
         widget_spacing = 10;
       };
@@ -85,7 +101,6 @@
         enabled = [
           "noctalia/translator"
           "noctalia/bitwarden"
-          "lowcache/claude-companion"
         ];
       };
 
@@ -106,8 +121,12 @@
     };
   };
 
-  home.file."Pictures/Wallpapers/background.png" = {
-    source = ./background.png;
+  home.file."Pictures/Wallpapers/background-tokyo-night.png" = {
+    source = ./background-tokyo-night.png;
+  };
+
+  home.file."Pictures/Wallpapers/background-rose-pine.png" = {
+    source = ./background-rose-pine.png;
   };
 
   # Symlink claude-companion plugin files to its canonical folder

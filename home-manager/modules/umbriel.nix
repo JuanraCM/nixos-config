@@ -1,7 +1,8 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 
 let
   ipc = "spawn noctalia msg";
+  colors = config.lib.stylix.colors.withHashtag;
 in
 {
   imports = [ inputs.umbriel.homeModules.default ];
@@ -33,8 +34,8 @@ in
       };
 
       colors.border = {
-        focused = "#33CCFFEE";
-        unfocused = "#595959AA";
+        focused = "${colors.base0D}EE";
+        unfocused = "${colors.base03}AA";
       };
 
       input = {
